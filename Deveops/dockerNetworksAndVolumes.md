@@ -57,3 +57,29 @@ Remember:
       2. External communication: Your application needs to communicate with the internet.
       3. Isolation: You may want to prevent unrelated containers from communicating with each other.
       4. Service architecture: Different application components run in separate containers but need to communicate
+
+* How to make containers talk to each other?
+  - Build the image from your Dockerfile.
+  - Create a network for containers that need to communicate.
+  - Run containers using your image name/tag and attach them to the network.
+
+     - docker build -t image_tag 
+     - docker network create my_custom_network
+     - Start the backend process with the network attached to it => docker run -d -p 3000:3000 --name backend --network my_custom_network image_tag 
+     - Start mongo on the same network => docker run -d -v volume_database:/data/db --name mongo --network my_custom_network -p 27017:27017 mongo
+
+- Basically it means the container-name can be used as a hostname to reach another container in a user-defined Docker bridge network, Docker provides automatic DNS resolution.
+
+## Types of docker networks
+ - **Bridge** :- A Bridge Network is a private network created by Docker that allows containers to communicate with each other.The default network driver for containers. When you run a container without specifying a network, it's attached to a bridge network. It provides a private internal network on the host machine, and containers on the same bridge network can communicate with each other.
+
+ - **Host** :-  In a Host Network, the container directly shares the network of the Docker host machine.Removes network isolation between the container and the Docker host, and uses the host's networking directly. This is useful for services that need to handle lots of traffic or need to expose many ports.
+
+- **None** :- 
+    - Container has no normal network connectivity.
+    - Cannot communicate with other containers or the outside network.
+    - Used when a container doesn't need networking.
+- **Overlay** :- 
+    - Connects containers running on different Docker hosts (machines).
+    - Allows containers on different machines to communicate.
+    - Commonly used with Docker Swarm   
