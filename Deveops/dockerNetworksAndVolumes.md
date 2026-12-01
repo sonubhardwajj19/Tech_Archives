@@ -71,9 +71,14 @@ Remember:
 - Basically it means the container-name can be used as a hostname to reach another container in a user-defined Docker bridge network, Docker provides automatic DNS resolution.
 
 ## Types of docker networks
- - **Bridge** :- A Bridge Network is a private network created by Docker that allows containers to communicate with each other.The default network driver for containers. When you run a container without specifying a network, it's attached to a bridge network. It provides a private internal network on the host machine, and containers on the same bridge network can communicate with each other.
+ - **Bridge** :-
+    - A Bridge Network is a private network created by Docker that allows containers to communicate with each other. The default network driver for containers.
+    - When you run a container without specifying a network, it's attached to a bridge network. 
+    - It provides a private internal network on the host machine, and containers on the same bridge network can communicate with each other.
 
- - **Host** :-  In a Host Network, the container directly shares the network of the Docker host machine.Removes network isolation between the container and the Docker host, and uses the host's networking directly. This is useful for services that need to handle lots of traffic or need to expose many ports.
+ - **Host** :- 
+    - In a Host Network, the container directly shares the network of the Docker host machine.
+    - Removes network isolation between the container and the Docker host, and uses the host's networking directly. This is useful for services that need to handle lots of traffic or need to expose many ports.
 
 - **None** :- 
     - Container has no normal network connectivity.
@@ -82,4 +87,4 @@ Remember:
 - **Overlay** :- 
     - Connects containers running on different Docker hosts (machines).
     - Allows containers on different machines to communicate.
-    - Commonly used with Docker Swarm   
+    - Commonly used with Docker Swarm (container orchestration tool used to manage and run multiple Docker containers across multiple machines (servers)).
