@@ -40,5 +40,15 @@
     |networks	       | Connects containers|
     |restart	       | Defines restart behavior|
     |command	       | Specifies the startup command|     
+
+
+
+
+## Downside of docker compose
+  - Docker Compose doesn't provide application-level hot reloading by itself.
+  - Hot Reloading means automatically applying code changes while an application is running, without manually restarting the entire development environment.
+  - Single-host limitation
+  - Limited auto-scaling
+  - Complexity in large applications
        
             
