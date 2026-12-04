@@ -20,4 +20,29 @@
       ![vertical1](./images/v1.png)
       ![vertical1](./images/v2.png)
 
-      
+
+    ## If javascript is single-threaded then how can it perform asynchronous tasks ??
+      - ***JavaScript itself executes your JavaScript code on a single main thread, but its runtime(browser(chrome),node.js) provides mechanisms to handle asynchronous operations outside that execution flow.***
+
+
+      -  ![javascript](./images/js.png)
+
+      - 1. JavaScript is single-threaded: It has one main call stack and executes one piece of JavaScript code at a time.
+      - 2. JavaScript Runtime: JavaScript runs inside an environment like a browser or Node.js, which provides additional capabilities to handle asynchronous operations.
+      - 3. Web APIs: Browser-provided features that handle operations like timers (setTimeout), network requests (fetch) and DOM events outside the main JavaScript execution flow.
+      - 4. ***Call Stack***: Executes JavaScript functions. Follows LIFO (Last In, First Out).
+      - 5. ***Callback Queue*** (Task Queue): Stores callbacks waiting for execution, such as setTimeout callbacks.
+      - 6. ***Microtask Queue***: Stores Promise callbacks (.then(), .catch(), .finally()). Microtasks have priority over the next task in the task queue.
+      - 7. ***Event Loop***: Checks whether the **call-stack** is empty and coordinates the execution of queued callbacks.
+
+
+
+- You can start multiple node projects then? If there are 8 cores, then just start 8 projects **?**
+   - This, ofcourse has a lot of problems
+      - Just ugly to do this, keep track of the processes that are up and down
+      - Processes will have port conflicts, you’ll have to run each process on a saparate port
+
+
+ - ***This is where the cluster module comes into the picture***
+
+ 
