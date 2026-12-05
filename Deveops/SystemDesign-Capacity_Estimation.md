@@ -18,3 +18,23 @@
      2. Estimating requests/s
      3. Assuming / monitoring how many requests a single machine can handle
      4. Autoscaling machines based on the load that is estimated from time to time
+
+
+
+- # PAYTM app
+    ![paytm](./images/paytm.png)
+
+- # CHESS app / Chat-app
+    ![chess](./images/chess.png)
+   
+
+- # Vedio-transcoder
+   ![vt](./images/vedt.png)   
+
+   - Transcoding is computationally expensive. A single video might take several minutes to process.
+   - You don't want your API server to sit there processing the entire video.
+   - Instead, you create a background job processing architecture.
+
+   ![vedioTranscoding](./images/vtt.png)
+
+     

@@ -44,5 +44,27 @@
 
 
  - ***This is where the cluster module comes into the picture***
-
  
+ # Cluster Modules 
+ - It allows us to create multiple Node.js processes that can share the same server port.
+ - Instead of running one Node.js process, we can run multiple processes.
+   
+ - ***Node.js Cluster does not make a single process multithreaded. Instead, it creates multiple independent Node.js processes (workers) that can handle tasks simultaneously.**
+
+     - Node.js Cluster = Multiprocessing
+     - Worker Threads = Multithreading
+
+   
+  # primary and worker processes
+  1. Primary process :- The original process that starts your application.
+      - Its responsibilities:
+        - Check the number of CPUs.
+        - Create workers using cluster.fork().
+        - Monitor workers.
+        - Create replacement workers if they crash.
+
+  2. Worker process :- The child processes created by the primary process.
+      - Their responsibilities:
+        - Create the Express application.
+        - Handle incoming HTTP requests.
+        - Execute your backend code.
