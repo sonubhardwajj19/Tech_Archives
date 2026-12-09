@@ -6,18 +6,7 @@
     kubectl run nginx --image=nginx --port=80
    ```
  - Manifest :-
-   ```
-    apiVersion: v1
-    kind: Pod
-    metadata:
-     name: nginx
-    spec:
-     containers:
-     - name: nginx
-     image: nginx
-     ports:
-      - containerPort: 80
-   ```
+  - ![manifest.yml](/DevOps/images/mm.png)
   - Breaking down manifest
     - ![manifest](/DevOps/images/manifest.png)
 
@@ -57,27 +46,7 @@ ReplicaSet terminates 2 extra Pods to bring the count back to 3
 
 - Lets create a replicaset that starts 3 pods
   - create  **rs.yml** file
-   ```
-  apiVersion: apps/v1
-  kind: ReplicaSet
-  metadata:
-    name: nginx-replicaset
-  spec:
-    replicas: 3
-    selector:
-      matchLabels:
-        app: nginx
-    template:
-      metadata:
-        labels:
-          app: nginx
-      spec:
-        containers:
-        - name: nginx
-          image: nginx:latest
-          ports:
-          - containerPort: 80
-  ```
+    - ![rs.yml](/DevOps/images/rr.png)
 
   - apply the manifest 
    ```
@@ -93,15 +62,15 @@ ReplicaSet terminates 2 extra Pods to bring the count back to 3
   ```
 
  - check the pods 
-  ```
-  kubectl get pods
+    ```
+    kubectl get pods
 
-    NAME                     READY   STATUS    RESTARTS   AGE
-    nginx-replicaset-7zp2v   1/1     Running   0          35s
-    nginx-replicaset-q264f   1/1     Running   0          35s
-    nginx-replicaset-vj42z   1/1     Running   0          35s
+      NAME                     READY   STATUS    RESTARTS   AGE
+      nginx-replicaset-7zp2v   1/1     Running   0          35s
+      nginx-replicaset-q264f   1/1     Running   0          35s
+      nginx-replicaset-vj42z   1/1     Running   0          35s
 
-  ```
+    ```
 
   - Note :- ***The naming convention of the pods. The pods are named after the replicaset followed by a unique id (for eg nginx-replicaset-vj42z)***
 
@@ -143,27 +112,7 @@ ReplicaSet terminates 2 extra Pods to bring the count back to 3
    - Deployment creates a new ReplicaSet, gradually shifts from the old ReplicaSet to the new one, and maintains rollout history so you can roll back if needed.
 
  - In production we only create depolyment.yml and not => rs.yml and pods
-    ```
-    apiVersion: apps/v1
-    kind: Deployment
-    metadata:
-     name: nginx-deployment
-    spec:
-     replicas: 3
-     selector:
-      matchLabels:
-       app: nginx
-     template:
-      metadata:
-       labels:
-        app: nginx
-      spec:
-       containers:
-       - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
-    ``` 
+     - ![deployment.yml](/DevOps/images/dd.png) 
 
 - Once u apply deployment using deployment.yml or create deployment using the command 
    ```
@@ -209,3 +158,27 @@ ReplicaSet terminates 2 extra Pods to bring the count back to 3
       the necessary container images (nginx in this case) and starts the containers.
 
    ```
+
+# Service
+ - In Kubernetes, every Pod gets its own IP address, but these IP addresses are generally private IPs within the cluster's networking. This means they are not directly accessible from outside the cluster. Although Pods can communicate with each other using their IP addresses, relying on those IPs is not a good practice because Pods are temporary, and their IP addresses can change whenever they are recreated.
+
+ - In Kubernetes, a "Service" is an abstraction or the kubernetes resource that defines a logical set of Pods and a policy by which to access them. Kubernetes Services provide a way to expose applications running on a set of Pods as network services. Here are the key points about Services in Kubernetes:-
+  
+  - key concepts :-
+    ```
+    1. Pod Selector: Services use labels to select the Pods they target.
+         A label selector identifies a set of Pods based on their labels.
+
+
+    2. Service Types:
+        -> ClusterIP: Exposes the Service on an internal IP in the cluster. This is the default ServiceType. 
+           The Service is only accessible within the cluster.
+
+        -> NodePort: Exposes the Service on each Node’s IP at a static port (the NodePort). 
+           A ClusterIP Service, to which the NodePort Service routes, is automatically created.
+           You can contact the NodePort Service, from outside the cluster, by requesting <NodeIP>:<NodePort>.
+
+        -> LoadBalancer: Exposes the Service externally using a cloud provider’s load balancer. 
+           NodePort and ClusterIP Services, to which the external load balancer routes, are automatically created.
+
+    3. Endpoints: These are automatically created and updated by Kubernetes when the Pods selected by a Service's selector change.    
