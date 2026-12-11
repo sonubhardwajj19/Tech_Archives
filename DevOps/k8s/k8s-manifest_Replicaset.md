@@ -182,3 +182,5 @@ ReplicaSet terminates 2 extra Pods to bring the count back to 3
            NodePort and ClusterIP Services, to which the external load balancer routes, are automatically created.
 
     3. Endpoints: These are automatically created and updated by Kubernetes when the Pods selected by a Service's selector change.    
+
+    ```
