@@ -36,3 +36,51 @@
     ## 3. Activation function
 
 - ![insideNeuron](./docs/neuron.png)
+
+
+ ## Tokens
+  - Tokens are the units that models use to process text. A token can represent a character, part of a word, a whole word, or punctuation. Spaces also affect how text is divided into tokens.
+
+ - A token count is not the **same as a word count**. The same text can produce different token counts depending on the model, its encoding, and the language.
+
+   ###  How text becomes tokens ?
+   - Computers can only do math, so every piece of text has to become numbers before a model can touch it. That happens in **layers**.
+   
+    ### Layer 1: Text to tokens
+     - The text is cut into chunks called tokens.
+        - "I love chai" → I |  love |  chai  or "Tokenization is useful" might become: Token | ization |  is |  useful
+     ```
+     Why not split into single letters or whole words?
+
+        -> Letters only: the vocabulary is tiny, but sequences get very long and slow,
+           and a single letter carries little meaning.
+
+        -> Whole words only: the vocabulary would need millions of entries, and any 
+           new or misspelled word would break it.
+ 
+        -> Tokens (word pieces): a middle ground. Common words stay whole,
+           rare words get split, so any text can be represented.
+    ```
+
+    ### Layer 2: Tokens to IDs
+      - a number representing that piece of text
+      - So "I love chai" becomes say [40, 3021, 88412]. At this point it is only a label. The number **3021** doesn't mean "love is bigger than I." 
+      - It's like a roll number in a class, just an identity.
+
+    ### Layer 3: IDs to embeddings
+    - An ID alone carries no meaning, so each ID is converted into a long list of numbers called a vector or **embedding**, often hundreds or thousands of numbers long.
+
+    - Basically embedding are like coordinates of word in a huge high-dimensional space of meaningful-words (imagine like a space say spherical with meaningful words) and the words more related or similar in context are placed together based on a lot of mathematical calculations during training.
+
+
+     ```
+        love → [0.21, -0.54, 0.88, ... ] (e.g. 4,096 numbers)
+
+        You can think of this list as coordinates in a huge "meaning space."
+        During training, the model adjusts these numbers so that:
+
+          - Words used in similar contexts end up close together (love near like, adore)
+          - Unrelated words end up far apart (love far from carburetor)
+
+        This is where meaning actually comes from. The model learned it from reading enormous amounts of text.
+    ```
