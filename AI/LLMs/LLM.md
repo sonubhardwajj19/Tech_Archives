@@ -83,4 +83,73 @@
           - Unrelated words end up far apart (love far from carburetor)
 
         This is where meaning actually comes from. The model learned it from reading enormous amounts of text.
+
     ```
+
+    ### Layer 4: The model does math on these vectors
+     
+     - The vectors pass through many layers of matrix multiplication (the transformer). 
+     - Each layer mixes information between tokens, so the model figures out context, like whether "bank" means a river bank or a money bank.
+
+    ### Layer 5: Numbers back to text
+
+     - The model's job at the end is to answer one question: "What is the next token?" Then it repeats.
+
+      ```
+      for example 
+      user sends  "The capital of india is " 
+
+        Step 1: The model finishes its math.
+        After all the layers, it has a final list of numbers that represents "what should come next".
+
+        Step 2: It gives every token a probability.
+        At the end, the model outputs a probability for every token
+        eg:-
+                    Token	     Chance
+                    New	     80%
+                    Delhi	     10%
+                    Mumbai     3%
+                    banana     0.00001%
+
+        
+        NOTE :- The probabilities come from patterns the model learned in training. It has 
+        seen "capital of India is New Delhi" many times, so  New scores highest.
+
+        Step 3: It picks one token.
+        Usually the top one:  "New".
+
+        Step 4: The token ID is converted back to text.
+        The same lookup table is used in reverse: ID →  New.
+
+        Step 5: The new token is added to the input and the loop restarts.
+
+
+            "The capital of India is"
+
+            → " New"     → "The capital of India is New"
+            → " Delhi"   → "The capital of India is New Delhi"
+            → "."        → "The capital of India is New Delhi."
+            → [END]      → stop
+
+        The model produces one token at a time, not a whole sentence at once. Each token is chosen by probability, based on all the context before it.
+
+        A full answer is just this loop repeated hundreds of time
+
+    ```
+
+
+
+ ## Input and output tokens
+   
+   - 1. **Input Tokens**
+        - Everything you send to the LLM.
+
+        This includes:
+        - Your prompt.
+        - System instructions.
+        - Previous conversation history.
+        - Context or documents you provide.
+
+   - 2. **Output Tokens**
+        - Everything the LLM generates in response.
+        - LLMs generate output tokens one at a time, repeatedly predicting the next token based on the previous context.
