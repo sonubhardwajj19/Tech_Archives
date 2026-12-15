@@ -153,3 +153,25 @@
    - 2. **Output Tokens**
         - Everything the LLM generates in response.
         - LLMs generate output tokens one at a time, repeatedly predicting the next token based on the previous context.
+ ## Latency
+  - The time taken by the LLM system to respond to your request.
+
+   - there are two important things :-
+     ### 1. A. Time to First Token 
+     - How long does it take before the LLM starts generating its first token?
+
+     ### 2. B. Generation Speed (Tokens per Second)
+     - How quickly does the model generate subsequent tokens
+
+
+     ```
+     Non-streaming: The application waits until the complete response is ready.
+     Streaming: The application receives and displays output as it becomes available.
+
+     Streaming doesn't necessarily make the model generate tokens faster. It makes the response visible earlier.
+
+      This is why ChatGPT can start showing an answer while it is still generating the rest.
+    
+     ```
+
+  - ![prefil,decode,kv](./docs/pre.png)
