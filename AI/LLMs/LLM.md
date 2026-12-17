@@ -34,6 +34,13 @@
         - Bias adjusts the neuron's baseline.
         
     ## 3. Activation function
+    - An activation function is a mathematical function applied to a neuron's output to determine what value it passes to the next layer.
+     ### Why do we need activation function ?
+      - Its primary purpose is to introduce **non-linearity** into neural networks.
+      - Without activation functions, multiple neural network layers would behave like a single linear transformation.
+      - With non-linearity, networks can learn complex patterns and relationships in data.
+
+    - example :- ReLU, GELU, sigmoid
 
 - ![insideNeuron](./docs/neuron.png)
 
