@@ -34,4 +34,25 @@
 - The path from text to tokens goes through three representations:
     - Bits. The sequence is very long, with only 2 possible symbols(0 and 1). Because using only two symbols will result in extremly large sequence.
     - Bytes. The sequence is 8 times shorter, with 256 possible symbols.
-    - Tokens. This is the form the model actually uses, produced by Byte Pair Encoding (BPE).   
+    - Tokens. This is the form the model actually uses, produced by Byte Pair Encoding (BPE).  
+     ```
+     Example ~ 5000 text characters
+        ~= 40,000 bits (with vocabulary size of 2 tokens bits 0/1)
+        ~= 5000 bytes  (with vocabulary size of 256 tokens: bytes)
+        ~= 1300 GPT-4 tokens  (with vocabulary size 100,277)
+     ```
+- BPE works like this:
+
+    - Find the most frequent pair of adjacent symbols in the data.
+    - Create a new symbol for that pair and replace every occurrence.
+    - Repeat until the vocabulary reaches the size you want.
+
+
+### Base model 
+ - is basically a internet document simulator on a token level
+ - it can generate token sequences that has same kind of statistics as the internets document.
+ - It predicts the next token. Run inference on it and it continues whatever text you give it, in the style of internet document.
+
+   - ![baseModel](./docs/base.png)
+
+
