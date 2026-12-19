@@ -24,7 +24,8 @@
                    This is a design choice: a company that filters out other languages gets a model that is worse at them.
 
                 -> Quality filtering and deduplication. Remove low-quality and repeated content.
-                   PII(Personally Identifiable Information) removal. Detect and strip personal information like addresses and ID numbers.
+                   PII(Personally Identifiable Information) removal. Detect and strip personal information like
+                    addresses and ID numbers.
 
             ```
 
@@ -74,14 +75,17 @@
 
         - Why it happens ???
             ```
-            The model doesn't look facts up. It writes one token at a time, picking whatever is statistically likely to come next.
+            The model doesn't look facts up. It writes one token at a time, picking whatever is statistically 
+            likely to come next.
         
             Two things make that go wrong:
 
-            1. It learned to sound confident. In its training conversations (SFT), every answer to "Who is X?" is a confident, factual reply.
-                The model copies that style. It never learned the habit of saying "I don't know."
+            1. It learned to sound confident. In its training conversations (SFT), every answer to "Who is X?"
+             is a confident, factual reply. The model copies that style. It never learned the habit of saying "I don't know."
                 
-            2. Weak memory still produces an answer. For a famous person, the model's memory is strong, so the answer is right. For an unknown name, the memory is faint, but the style says "answer confidently," so it produces something plausible-sounding. Once the first words are written, the rest follows from them.
+            2. Weak memory still produces an answer. For a famous person, the model's memory is strong, 
+            so the answer is right. For an unknown name, the memory is faint, but the style says "answer confidently," 
+            so it produces something plausible-sounding. Once the first words are written, the rest follows from them.
             ```
     
    - So a **hallucination is the model imitating the form of a good answer without having the content**.
@@ -89,7 +93,6 @@
 ## Fixes 
   
 ### Fix 1. Probing the model, then teaching it to say "I don't know"
-
 - The idea is to find out what the model actually knows, and then train it to admit what it doesn't. This follows the approach described for **Meta's Llama 3**. 
 - Here is the process:- 
   - ![fix1](./docs/fix1.png)
@@ -101,3 +104,34 @@
         These examples teach it: when I feel unsure about this kind of question, say I don't know.
    ```
 
+### Fix 2: let the model look things up or use tools
+- In this approach the model is given a search tool. When it isn't sure, ***it emits special tokens requesting a search***, the program runs the search, and the results are pasted into the ***context window***. The model then answers from that text. 
+
+    - This works because of two kinds of memory:
+        - Knowledge in the parameters == like something you read a month ago.
+        - Knowledge in the tokens of the context window == Working memory , like a page open in front of you. 
+
+
+
+### Model needs token to think
+- A model produces each token with a fixed, limited amount of ***computation***, because the network has a fixed number of layers. One token can't hold a long calculation. So the model needs to spread its work across many tokens.
+   - consider the following two scenarios :- 
+   - ![thinking](./docs/think.png)
+
+- why first one is worse and the second output is far more better ??
+   -  **Answer** first. The model has to produce "$3" as its very first token. That means the entire calculation must happen inside a single forward pass (that means u are trying to do whole long computation in one single token paas). This often fails, and the explanation that **follows** is written after the fact to **match** whatever number came out.
+
+   - **Steps** first. The model writes each intermediate result into the context. Every token does a small piece of the work, and the next tokens can read what was already written. The final answer is easy because the hard parts are already on the page.
+
+    ```
+    Things to keep in mind :-
+
+        1. Good answers put the reasoning before the final answer.
+
+        2. For arithmetic, it's more reliable for the model to use code, a program that computes exactly, 
+        than to calculate in its head. 
+        Because the model can copy/paste very effectively because they are dealing with
+        token and not the actual input so they copy tokens and before pasting converts them back to original input. 
+
+        
+    ```
