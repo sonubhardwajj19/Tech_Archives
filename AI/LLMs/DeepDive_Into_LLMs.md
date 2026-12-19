@@ -49,10 +49,55 @@
 
 
 ### Base model 
- - is basically a internet document simulator on a token level
- - it can generate token sequences that has same kind of statistics as the internets document.
+ - is basically a **internet document simulator** on a token level
+ - it can generate token sequences that has same kind of **statistics** as the internets document.
  - It predicts the next token. Run inference on it and it continues whatever text you give it, in the style of internet document.
 
    - ![baseModel](./docs/base.png)
 
+
+
+- ![difference](./docs/diff.png)
+
+
+### Post-training
+  - we convert our LLM model (internet document simulator) into something that behaves like an assistant.
+  - Post-training has three types, and each differs only in where the training signal comes from:
+      - SFT (Supervised Fine-Tuning) : examples of good conversations to imitate.
+      - RL (Reinforcement Learning) : practice problems with checkable answers, where correct attempts are rewarded. Reward is a numerical score given to a model based on how good or bad its response is.
+      - RLHF (Reinforcement Learning from Human Feedback) : a model trained on human rankings acts as the judge, for things with no right answer.
+
+
+
+    ### Hallucination or factuality 
+    - A hallucination is when the model states something false, confidently, as if it were fact. For example, if you ask about a person who doesn't exist, it may write a full biography with a birthplace, a career, and awards, all invented.
+
+        - Why it happens ???
+            ```
+            The model doesn't look facts up. It writes one token at a time, picking whatever is statistically likely to come next.
+        
+            Two things make that go wrong:
+
+            1. It learned to sound confident. In its training conversations (SFT), every answer to "Who is X?" is a confident, factual reply.
+                The model copies that style. It never learned the habit of saying "I don't know."
+                
+            2. Weak memory still produces an answer. For a famous person, the model's memory is strong, so the answer is right. For an unknown name, the memory is faint, but the style says "answer confidently," so it produces something plausible-sounding. Once the first words are written, the rest follows from them.
+            ```
+    
+   - So a **hallucination is the model imitating the form of a good answer without having the content**.
+
+## Fixes 
+  
+### Fix 1. Probing the model, then teaching it to say "I don't know"
+
+- The idea is to find out what the model actually knows, and then train it to admit what it doesn't. This follows the approach described for **Meta's Llama 3**. 
+- Here is the process:- 
+  - ![fix1](./docs/fix1.png)
+   
+   ```
+      - If the model is guessing, the answers change from one try to the next. Asking repeatedly separates real knowledge from guessing.
+
+      - Why the training works => The model seems to have some internal signal of uncertainty.
+        These examples teach it: when I feel unsure about this kind of question, say I don't know.
+   ```
 
