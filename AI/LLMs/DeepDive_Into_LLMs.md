@@ -135,3 +135,11 @@
 
         
     ```
+
+
+
+### Reinforcement learning
+ - The final answer is known, the model tries many solutions and finds out which ones reach the right answer.
+
+  - think of it as :-
+    - ![rl](./docs/dia.png)
